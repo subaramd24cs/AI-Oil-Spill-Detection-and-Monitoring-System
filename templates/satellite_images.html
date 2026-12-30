@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Satellite Images | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Source imagery</span><h1>Satellite Images</h1><p>Upload and manage Sentinel-1 compatible source files</p></div></div>
+<div class="row g-3">
+  <div class="col-lg-5"><section class="panel"><h2>Upload image</h2><p class="muted">GeoTIFF, TIFF, PNG or JPEG · 100 MB maximum</p>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label class="dropzone" id="dropzone"><input type="file" name="image" accept=".tif,.tiff,.png,.jpg,.jpeg" required><i class="bi bi-cloud-arrow-up"></i><strong>Drop satellite imagery here</strong><span>or click to browse</span></label>
+      <div class="row g-2 mt-2"><div class="col-md-6"><label class="form-label">Acquisition date</label><input class="form-control" type="date" name="acquisition_date"></div><div class="col-md-6"><label class="form-label">Satellite / sensor</label><input class="form-control" name="satellite" placeholder="e.g. Sentinel-1A"></div></div>
+      <button class="btn btn-accent w-100 mt-3" type="submit">Upload image</button>
+      <div class="progress mt-3 d-none" id="uploadProgress"><div class="progress-bar" style="width:0%"></div></div>
+    </form>
+  </section></div>
+  <div class="col-lg-7"><section class="panel"><div class="panel-head"><div><h2>Uploaded imagery</h2><p>{{ images|length }} stored records</p></div></div>
+    {% if images %}<div class="image-list">{% for image in images %}<article class="image-row">
+      <div class="image-thumb">{% if image.data_origin == 'SYNTHETIC DEMO DATA' %}<img src="{{ url_for('demo_image', filename=image.filename) }}" alt="Synthetic demo satellite image">{% else %}<i class="bi bi-image"></i>{% endif %}</div>
+      <div><strong>{{ image.original_filename }}</strong>{% if image.data_origin == 'SYNTHETIC DEMO DATA' %}<span class="status-pill warning">SYNTHETIC DEMO DATA</span>{% endif %}<span>{{ image.satellite }} · {{ image.acquisition_date or 'Date not provided' }}</span><small>{{ image.metadata }}</small></div>
+    </article>{% endfor %}</div>{% else %}<div class="empty-state"><i class="bi bi-images"></i><h3>No imagery uploaded</h3><p>Upload a Sentinel-1 SAR file or load the demo dataset to begin source management.</p></div>{% endif %}
+  </section></div>
+</div>
+{% endblock %}

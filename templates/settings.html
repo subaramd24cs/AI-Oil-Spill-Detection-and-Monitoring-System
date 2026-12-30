@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Settings | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Administration</span><h1>Settings</h1><p>System, profile and integration configuration</p></div></div>
+<div class="row g-3">
+  <div class="col-lg-6"><section class="panel"><h2>Administrator profile</h2><div class="settings-field"><label>Email</label><input class="form-control" value="{{ session.user.email }}" disabled></div><button class="btn btn-outline-accent mt-3" onclick="alert('Profile editing should be connected to the users collection.')">Edit profile</button></section></div>
+  <div class="col-lg-6"><section class="panel"><h2>Password management</h2><p class="muted">Production password changes should use a secure authenticated endpoint backed by the users collection.</p><button class="btn btn-outline-accent" onclick="alert('Configure the users collection and password-change route.')">Change password</button></section></div>
+  <div class="col-lg-6"><section class="panel"><h2>System status</h2><div class="status-row"><span>Database</span><b>{{ db_status }}</b></div><div class="status-row"><span>AI model status</span><b>{{ model_status }}</b></div></section></div>
+  <div class="col-lg-6"><section class="panel"><h2>Notifications</h2><label class="check-label"><input type="checkbox"> Detection notifications</label><br><label class="check-label mt-2"><input type="checkbox"> System status notifications</label></section></div>
+  <div class="col-12"><section class="panel"><h2>Application information</h2><p class="muted">AI-Based Oil Spill Detection and Monitoring System using Sentinel-1 SAR satellite imagery.</p></section></div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Detection Map | Marine AI{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Geospatial operations</span><h1>Detection Map</h1><p>Saved georeferenced detection records only</p></div></div>
+<section class="panel mb-3"><div class="d-flex flex-wrap gap-3 align-items-end">
+  <div><label class="form-label" for="mapSeverity">Severity</label><select id="mapSeverity" class="form-select"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+  <div><label class="form-label" for="mapDate">Date</label><input id="mapDate" class="form-control" type="date"></div>
+  <button id="clearMapFilters" class="btn btn-outline-light" type="button">Clear filters</button>
+</div></section>
+<section class="panel map-panel"><div id="detectionMap"></div>{% if not detections %}<div class="map-empty">No detected coordinates are currently stored. Load the demo dataset or run configured inference.</div>{% endif %}</section>
+{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.detections={{ detections|tojson }};</script>{% endblock %}

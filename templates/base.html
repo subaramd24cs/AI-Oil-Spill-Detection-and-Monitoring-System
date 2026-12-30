@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}Marine Environmental Intelligence{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark"><i class="bi bi-water"></i></span><span>Marine AI<span class="brand-sub">Environmental Intelligence</span></span></a>
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+      <a href="{{ url_for('satellite_images') }}" class="{{ 'active' if request.endpoint == 'satellite_images' }}"><i class="bi bi-images"></i><span>Satellite Images</span></a>
+      <a href="{{ url_for('satellite_search_page') }}" class="{{ 'active' if request.endpoint == 'satellite_search_page' }}"><i class="bi bi-globe2"></i><span>Satellite Search</span></a>
+      <a href="{{ url_for('ai_detection') }}" class="{{ 'active' if request.endpoint == 'ai_detection' }}"><i class="bi bi-stars"></i><span>AI Detection</span></a>
+      <a href="{{ url_for('movement_page') }}" class="{{ 'active' if request.endpoint == 'movement_page' }}"><i class="bi bi-arrow-up-right-circle"></i><span>Movement Prediction</span></a>
+      <a href="{{ url_for('detection_map') }}" class="{{ 'active' if request.endpoint == 'detection_map' }}"><i class="bi bi-map"></i><span>Detection Map</span></a>
+      <a href="{{ url_for('analytics') }}" class="{{ 'active' if request.endpoint == 'analytics' }}"><i class="bi bi-bar-chart-line"></i><span>Analytics</span></a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if request.endpoint == 'history' }}"><i class="bi bi-clock-history"></i><span>Detection History</span></a>
+      <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint == 'reports' }}"><i class="bi bi-file-earmark-text"></i><span>Reports</span></a>
+      <a href="{{ url_for('notifications_page') }}" class="{{ 'active' if request.endpoint == 'notifications_page' }}"><i class="bi bi-bell"></i><span>Notifications</span></a>
+      {% if session.user and session.user.role == 'ADMIN' %}<a href="{{ url_for('users_page') }}" class="{{ 'active' if request.endpoint == 'users_page' }}"><i class="bi bi-people"></i><span>User Management</span></a>{% endif %}
+      <a href="{{ url_for('settings') }}" class="{{ 'active' if request.endpoint == 'settings' }}"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <a class="logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-left"></i><span>Logout</span></a>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+      <div class="search-wrap"><i class="bi bi-search"></i><input id="globalSearch" placeholder="Search detections, images..."></div>
+      <div class="top-actions">
+        <span class="date-label d-none d-md-inline">{{ current_year }}</span>
+        <button class="icon-btn" title="Notifications"><i class="bi bi-bell"></i></button>
+        <a class="icon-btn" href="{{ url_for('settings') }}" title="Settings"><i class="bi bi-gear"></i></a>
+        <div class="profile"><div class="avatar">MA</div><div class="d-none d-lg-block"><strong>Marine Admin</strong><small>Administrator</small></div></div>
+      </div>
+    </header>
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=20261226"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

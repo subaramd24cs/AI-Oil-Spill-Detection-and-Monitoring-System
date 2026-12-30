@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Detection History | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Records</span><h1>Detection History</h1><p>Search, filter and manage stored detections</p></div></div>
+<section class="panel">
+  <div class="toolbar"><input id="historySearch" class="form-control" placeholder="Search detections"><select id="historyStatus" class="form-select"><option value="">All statuses</option><option>Potential spill</option><option>No spill</option></select></div>
+  {% if detections %}<div class="table-responsive"><table class="data-table" id="historyTable"><thead><tr><th>Detection ID</th><th>Image</th><th>Date</th><th>Latitude</th><th>Longitude</th><th>Status</th><th>Confidence</th><th>Area</th><th></th></tr></thead><tbody>{% for d in detections %}<tr data-status="{{ d.status }}"><td>{{ d.id }}</td><td>{{ d.image_filename or '—' }}</td><td>{{ d.created_at }}</td><td>{{ d.latitude if d.latitude is defined else '—' }}</td><td>{{ d.longitude if d.longitude is defined else '—' }}</td><td><span class="status-pill {{ 'danger' if d.status == 'Potential spill' else 'success' }}">{{ d.status }}</span></td><td>{{ d.confidence or '—' }}</td><td>{{ d.affected_area or '—' }}</td><td><button class="icon-btn delete-detection" data-id="{{ d.id }}" title="Delete"><i class="bi bi-trash"></i></button></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-clock-history"></i><h3>No detection history</h3><p>Stored detections will appear here after successful configured inference.</p></div>{% endif %}
+</section>
+{% endblock %}

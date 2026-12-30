@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Operations overview</span><h1>Environmental Monitoring</h1><p>Satellite-derived ocean spill intelligence</p></div><a class="btn btn-accent" href="{{ url_for('satellite_images') }}"><i class="bi bi-cloud-upload"></i> Upload imagery</a></div>
+<section class="panel mb-3" id="demoModePanel">
+  <div class="panel-head"><div><h2>Demo Mode <span class="status-pill warning">SYNTHETIC DEMO DATA</span></h2><p>Load and manage isolated sample records. Real records are never modified.</p></div></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-accent" id="loadDemoData" type="button"><i class="bi bi-database-add"></i> Load demo dataset</button>
+    <button class="btn btn-outline-light" id="runDemoDetection" type="button"><i class="bi bi-stars"></i> Run sample AI detection</button>
+    <button class="btn btn-outline-danger" id="resetDemoData" type="button"><i class="bi bi-arrow-counterclockwise"></i> Reset demo data</button>
+  </div>
+  <div id="demoStatus" class="mt-3 muted">Demo controls ready.</div>
+</section>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon"><i class="bi bi-images"></i></div><div><span>Images processed</span><strong>{{ images|length }}</strong><small>Stored satellite records</small></div></div>
+  <div class="stat-card danger"><div class="stat-icon"><i class="bi bi-droplet"></i></div><div><span>Potential spills</span><strong>{{ detections|selectattr('status','equalto','Potential spill')|list|length }}</strong><small>Verified database detections</small></div></div>
+  <div class="stat-card success"><div class="stat-icon"><i class="bi bi-shield-check"></i></div><div><span>No-spill detections</span><strong>{{ detections|selectattr('status','equalto','No spill')|list|length }}</strong><small>Recorded classifications</small></div></div>
+  <div class="stat-card aqua"><div class="stat-icon"><i class="bi bi-bounding-box"></i></div><div><span>Affected area</span><strong>{{ detections|sum(attribute='affected_area') if detections else 0 }} km²</strong><small>Available result records</small></div></div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-xl-8"><section class="panel"><div class="panel-head"><div><h2>Detection activity</h2><p>Recorded detections over time</p></div></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></section></div>
+  <div class="col-xl-4"><section class="panel"><div class="panel-head"><div><h2>Detection distribution</h2><p>Database status summary</p></div></div><div class="chart-wrap"><canvas id="distributionChart"></canvas></div></section></div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-xl-8"><section class="panel"><div class="panel-head"><div><h2>Recent detections</h2><p>Latest stored results</p></div><a href="{{ url_for('history') }}">View history</a></div>{% if detections %}<div class="table-responsive"><table class="data-table"><thead><tr><th>ID</th><th>Status</th><th>Confidence</th><th>Date</th></tr></thead><tbody>{% for d in detections %}<tr><td>{{ d.id }}</td><td><span class="status-pill {{ 'danger' if d.status == 'Potential spill' else 'success' }}">{{ d.status }}</span></td><td>{{ d.confidence or '—' }}</td><td>{{ d.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-radar"></i><h3>No detections yet</h3><p>Run configured AI inference to create recorded results.</p></div>{% endif %}</section></div>
+  <div class="col-xl-4"><section class="panel"><div class="panel-head"><div><h2>AI system status</h2><p>Integration health</p></div></div><div class="status-row"><span>Database</span><b class="{{ 'text-success' if db_status.startswith('Connected') else 'text-warning' }}">{{ db_status }}</b></div><div class="status-row"><span>AI models</span><b class="{{ 'text-success' if model_status == 'Configured' else 'text-warning' }}">{{ model_status }}</b></div><div class="status-row"><span>Inference</span><b class="text-warning">Requires configuration</b></div></section></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>window.dashboardData={{ detections|tojson }};</script>{% endblock %}

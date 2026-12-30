@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Reports | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Document centre</span><h1>Reports</h1><p>Generate PDF and CSV reports from stored detections</p></div></div>
+<section class="panel">
+  {% if detections %}<div class="table-responsive"><table class="data-table"><thead><tr><th>Detection ID</th><th>Status</th><th>Date</th><th>PDF</th><th>CSV</th></tr></thead><tbody>{% for d in detections %}<tr><td>{{ d.id }}</td><td>{{ d.status }}</td><td>{{ d.created_at }}</td><td><a class="btn btn-sm btn-outline-accent" href="/api/reports/{{ d.id }}/pdf">Download PDF</a></td><td><a class="btn btn-sm btn-outline-accent" href="/api/reports/{{ d.id }}/csv">Download CSV</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><i class="bi bi-file-earmark-text"></i><h3>No reports available</h3><p>Reports can be generated after detections are stored.</p></div>{% endif %}
+</section>
+{% endblock %}

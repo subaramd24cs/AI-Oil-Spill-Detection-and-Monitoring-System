@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Environmental analysis</span><h1>Analytics</h1><p>Database-derived metrics and evaluation status</p></div></div>
+<div class="stats-grid mb-3">
+  <div class="stat-card"><div class="stat-icon"><i class="bi bi-images"></i></div><div><span>Total images processed</span><strong id="analyticsImageCount">{{ images|length if images is defined else 0 }}</strong><small>Stored records</small></div></div>
+  <div class="stat-card danger"><div class="stat-icon"><i class="bi bi-droplet"></i></div><div><span>Oil spill detections</span><strong id="analyticsSpillCount">0</strong><small>Database detections</small></div></div>
+  <div class="stat-card aqua"><div class="stat-icon"><i class="bi bi-bounding-box"></i></div><div><span>Affected area</span><strong id="analyticsArea">0 km²</strong><small>Available records</small></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8">
+    <section class="panel"><h2>Daily detections <span class="status-pill warning">DEMO DATA WHERE APPLICABLE</span></h2><div class="chart-wrap"><canvas id="dailyChart"></canvas></div></section>
+    <section class="panel mt-3"><h2>Severity distribution</h2><div class="chart-wrap"><canvas id="severityChart"></canvas></div></section>
+  </div>
+  <div class="col-xl-4"><section class="panel"><h2>Model metrics</h2>{% for metric in ['Precision','Recall','F1-score','IoU','Dice Score'] %}<div class="metric-row"><span>{{ metric }}</span><b>Unavailable</b></div>{% endfor %}<p class="muted mt-3"><strong>Model evaluation not completed</strong>. Metrics appear only after actual evaluation results are available.</p></section></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>window.analyticsData={{ detections|tojson }};</script>{% endblock %}

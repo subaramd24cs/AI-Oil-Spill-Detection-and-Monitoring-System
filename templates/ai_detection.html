@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}AI Detection | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Inference workspace</span><h1>AI Oil Spill Detection</h1><p>CNN classification and U-Net segmentation</p></div></div>
+<section class="panel">
+  <div class="alert alert-warning"><i class="bi bi-info-circle"></i> Real predictions are disabled until trained CNN/U-Net model files are configured. No demonstration prediction will be presented as real.</div>
+  <div class="row g-3"><div class="col-lg-7">
+    <label class="form-label">Satellite image</label>
+    <select class="form-select" id="detectionImage"><option value="">Select uploaded image</option>{% for image in images %}<option value="{{ image.id }}">{{ image.original_filename }}</option>{% endfor %}</select>
+    <div class="image-preview mt-3" id="detectionPreview"><i class="bi bi-image"></i><span>Select an uploaded image</span></div>
+  </div><div class="col-lg-5"><h2>Processing stages</h2>{% for stage in ['Image loading','Preprocessing','CNN classification','U-Net segmentation','Geospatial analysis','Detection completed'] %}<div class="stage"><span>{{ loop.index }}</span>{{ stage }}</div>{% endfor %}<button class="btn btn-accent w-100 mt-3" id="runDetection">Run configured detection</button></div></div>
+  <div id="detectionResult" class="mt-4"></div>
+</section>
+{% endblock %}

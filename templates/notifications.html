@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Notifications | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Alert configuration</span><h1>Notifications</h1></div></div>
+<section class="panel" id="notificationStatus">Loading notification service status...</section>
+{% endblock %}
+{% block scripts %}
+<script>fetch("/api/notification/status").then(r=>r.json()).then(d=>{document.getElementById("notificationStatus").innerHTML=`<div class="status-row"><span>Email</span><b>${d.email?"Configured":"Not configured"}</b></div><div class="status-row"><span>SMS</span><b>${d.sms?"Configured":"Not configured"}</b></div><p class="muted mt-3">${d.instructions}</p>`});</script>
+{% endblock %}

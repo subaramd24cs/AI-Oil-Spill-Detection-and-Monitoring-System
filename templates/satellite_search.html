@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Satellite Search | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Copernicus Data Space</span><h1>Satellite Image Search</h1><p>Search Sentinel-1 products by bounds and acquisition date</p></div></div>
+<section class="panel">
+  <div class="alert alert-warning">No satellite service is queried unless Copernicus credentials are configured.</div>
+  <form id="satelliteSearchForm" class="row g-2">
+    <div class="col-md-6"><label class="form-label">Bounds (west,south,east,north)</label><input class="form-control" name="bbox" placeholder="72,-1,73,1" required></div>
+    <div class="col-md-3"><label class="form-label">Start date</label><input class="form-control" name="start" type="date" required></div>
+    <div class="col-md-3"><label class="form-label">End date</label><input class="form-control" name="end" type="date" required></div>
+    <div class="col-12"><button class="btn btn-accent">Search Copernicus</button></div>
+  </form>
+  <div id="satelliteSearchResult" class="mt-3"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("satelliteSearchForm").addEventListener("submit",async e=>{
+ e.preventDefault(); const f=new FormData(e.target); const q=new URLSearchParams({bbox:f.get("bbox"),start:f.get("start"),end:f.get("end")});
+ const r=await fetch("/api/satellite/search?"+q,{headers:{"X-CSRFToken":document.querySelector('meta[name="csrf-token"]').content}});
+ const d=await r.json(); document.getElementById("satelliteSearchResult").innerHTML=r.ok?"<pre>"+JSON.stringify(d,null,2)+"</pre>":`<div class="alert alert-warning">${d.error||"Satellite search failed"}${d.instructions?"<br>"+d.instructions:""}</div>`;
+});
+</script>
+{% endblock %}

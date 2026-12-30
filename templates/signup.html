@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | Marine AI</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="login-page">
+  <div class="login-overlay"></div>
+  <main class="login-card register-card">
+    <div class="brand login-brand"><span class="brand-mark"><i class="bi bi-water"></i></span><span>Marine AI<span class="brand-sub">Environmental Intelligence</span></span></div>
+    <h1>Create account</h1><p class="login-lead">New accounts are registered as RESEARCHER.</p>
+    {% for category, message in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}
+    <form method="post" id="signupForm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="row g-2"><div class="col-md-6"><label class="form-label">Full name</label><input class="auth-input" name="full_name" required></div><div class="col-md-6"><label class="form-label">Email address</label><input class="auth-input" name="email" type="email" required></div><div class="col-md-6"><label class="form-label">Phone number</label><input class="auth-input" name="phone" required></div><div class="col-md-6"><label class="form-label">Organization (optional)</label><input class="auth-input" name="organization"></div><div class="col-md-6"><label class="form-label">Password</label><input class="auth-input" name="password" type="password" minlength="12" required></div><div class="col-md-6"><label class="form-label">Confirm password</label><input class="auth-input" name="confirm_password" type="password" minlength="12" required></div></div>
+      <small class="password-rule">Use 12+ characters with uppercase, lowercase, number and symbol.</small>
+      <button class="btn btn-accent w-100 mt-3" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

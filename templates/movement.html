@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Movement Prediction | Marine AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Estimate</span><h1>Movement Prediction</h1><p>Environmental movement estimate</p></div></div>
+<section class="panel">
+  <div class="alert alert-warning">Predictions are estimates, not guaranteed outcomes. Real operational movement requires validated ocean/wind services and a hydrodynamic model.</div>
+  <button class="btn btn-accent" id="loadDemoMovement">Load synthetic demo estimate</button>
+  <div id="movementResult" class="mt-3"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("loadDemoMovement").addEventListener("click",async()=>{
+ const r=await fetch("/api/movement/demo"); const d=await r.json();
+ document.getElementById("movementResult").innerHTML=r.ok?"<pre>"+JSON.stringify(d,null,2)+"</pre>":`<div class="alert alert-warning">${d.error||"Unavailable"}</div>`;
+});
+</script>
+{% endblock %}
