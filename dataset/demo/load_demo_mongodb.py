@@ -8,7 +8,7 @@ from pymongo import MongoClient
 
 load_dotenv()
 base = Path(__file__).resolve().parent
-uri = os.getenv("MONGODB_URI")
+uri = os.getenv("MONGODB_URI") or os.getenv("MONGO_URI")
 if not uri:
     raise SystemExit("MONGODB_URI is not configured.")
 
