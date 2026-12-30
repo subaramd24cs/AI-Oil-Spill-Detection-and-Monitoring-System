@@ -18,6 +18,7 @@ load_dotenv()
 
 from flask import (Flask, flash, jsonify, redirect, render_template, request,
                    send_file, send_from_directory, session, url_for)
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
@@ -52,15 +53,21 @@ def create_app():
         UPLOAD_FOLDER=str(UPLOAD_DIR),
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
     )
+    if os.getenv("RAILWAY_ENVIRONMENT"):
+        # Railway terminates HTTPS at its proxy: trust it for the client IP and scheme.
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+        app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE="Lax")
     app.login_attempts = defaultdict(list)
     app.reset_tokens = {}
     app.mongo = None
-    mongo_uri = os.getenv("MONGODB_URI")
+    mongo_uri = os.getenv("MONGODB_URI") or os.getenv("MONGO_URI")
     if mongo_uri and MongoClient:
         try:
-            app.mongo = MongoClient(mongo_uri, serverSelectionTimeoutMS=1500)
+            app.mongo = MongoClient(mongo_uri, serverSelectionTimeoutMS=10000)
             app.mongo.admin.command("ping")
-        except Exception:
+        except Exception as error:
+            # Log the error type only: messages can contain connection details.
+            app.logger.error("MongoDB connection failed (%s); using file fallback.", type(error).__name__)
             app.mongo = None
 
     def load_store():
